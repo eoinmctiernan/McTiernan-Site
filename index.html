@@ -895,8 +895,8 @@
 
             const button = existing;
             const safePadding = 140;
-            const mobileCatchThreshold = 10;
-            const desktopCatchThreshold = 35;
+            const mobileCatchThreshold = 20;
+            const desktopCatchThreshold = 70;
             const isMobile = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || window.innerWidth < 768;
             const catchThreshold = isMobile ? mobileCatchThreshold : desktopCatchThreshold;
             const snapPoints = [
@@ -910,6 +910,42 @@
 
             function clamp(value, min, max) {
                 return Math.max(min, Math.min(max, value));
+            }
+
+            function isOverlapping(rectA, rectB) {
+                return rectA.left < rectB.right &&
+                    rectA.right > rectB.left &&
+                    rectA.top < rectB.bottom &&
+                    rectA.bottom > rectB.top;
+            }
+
+            function getOrbitRect() {
+                const orbitalShell = document.querySelector('.orbital-shell');
+                if (!orbitalShell) {
+                    return null;
+                }
+                const rect = orbitalShell.getBoundingClientRect();
+                const padding = isMobile ? 24 : 36;
+                return {
+                    left: rect.left - padding,
+                    top: rect.top - padding,
+                    right: rect.right + padding,
+                    bottom: rect.bottom + padding
+                };
+            }
+
+            function overlapsOrbit(position, rect) {
+                const orbitRect = getOrbitRect();
+                if (!orbitRect) {
+                    return false;
+                }
+                const buttonRect = {
+                    left: position.x,
+                    top: position.y,
+                    right: position.x + rect.width,
+                    bottom: position.y + rect.height
+                };
+                return isOverlapping(buttonRect, orbitRect);
             }
 
             function distanceBetween(x1, y1, x2, y2) {
@@ -946,10 +982,13 @@
                     const centerX = position.x + rect.width / 2;
                     const centerY = position.y + rect.height / 2;
                     const distance = distanceBetween(pointerX, pointerY, centerX, centerY);
-                    return { point, distance };
+                    const overlaps = overlapsOrbit(position, rect);
+                    return { point, distance, overlaps };
                 });
-                const farEnough = candidates.filter((candidate) => candidate.distance >= minDistance);
-                const choices = farEnough.length > 0 ? farEnough : candidates.sort((a, b) => b.distance - a.distance).slice(0, 2);
+                const safeCandidates = candidates.filter((candidate) => !candidate.overlaps);
+                const viable = safeCandidates.length > 0 ? safeCandidates : candidates;
+                const farEnough = viable.filter((candidate) => candidate.distance >= minDistance);
+                const choices = farEnough.length > 0 ? farEnough : viable.sort((a, b) => b.distance - a.distance).slice(0, 2);
                 const chosen = choices[Math.floor(Math.random() * choices.length)];
                 return chosen.point;
             }
@@ -960,7 +999,10 @@
                     placeButton(point);
                     return;
                 }
-                const point = snapPoints[Math.floor(Math.random() * snapPoints.length)];
+                const rect = button.getBoundingClientRect();
+                const safePoints = snapPoints.filter((point) => !overlapsOrbit(getPointPosition(point), rect));
+                const pool = safePoints.length > 0 ? safePoints : snapPoints;
+                const point = pool[Math.floor(Math.random() * pool.length)];
                 placeButton(point);
             }
 
@@ -976,7 +1018,7 @@
                 footerActions.insertBefore(button, footerActions.firstChild);
             }
 
-            placeButton({ x: 0.75, y: 0.58 });
+            hop();
 
             document.addEventListener('mousemove', (event) => {
                 const rect = button.getBoundingClientRect();
