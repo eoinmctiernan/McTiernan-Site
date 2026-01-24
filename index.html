@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -571,7 +571,6 @@
                 <button onclick="renderContent('projects')" id="nav-projects" class="nav-btn hover:text-forest-mist transition-colors">Woodwork</button>
                 <button onclick="renderContent('restorations')" id="nav-restorations" class="nav-btn hover:text-forest-mist transition-colors">Restorations</button>
                 <button onclick="renderContent('music')" id="nav-music" class="nav-btn hover:text-forest-mist transition-colors">Music</button>
-                <button onclick="renderContent('digital')" id="nav-digital" class="nav-btn hover:text-forest-mist transition-colors">Digital</button>
                 <button onclick="renderContent('photography')" id="nav-photography" class="nav-btn hover:text-forest-mist transition-colors">Photography</button>
             </div>
 
@@ -608,7 +607,7 @@
         <footer class="text-xs font-mono text-forest-stone">
             <div class="flex items-center justify-between border-t border-forest-moss/10 pt-4">
                 <div class="flex flex-col gap-2">
-                    <span>¸ <span id="year"></span> Mc Tiernan</span>
+                    <span>� <span id="year"></span> Mc Tiernan</span>
                 </div>
                 <div id="footer-actions" class="flex items-center gap-4">
                     <a id="media-kit" href="McTiernan Logo Pack.zip" class="uppercase tracking-widest hover:text-forest-mist transition-colors" download>Media Kit</a>
@@ -636,9 +635,9 @@
                 bio: "I build resilient digital systems with clear structure and quiet focus."
             },
             work: [
-                { id: 1, role: "Principal Architect", company: "Nordic Systems", year: "2021â€Present", desc: "Leading infrastructure sustainability and scale for renewable energy data.", tech: "Rust, K8s" },
-                { id: 2, role: "Product Ops Lead", company: "Nexus", year: "2018â€2021", desc: "Harmonizing engineering velocity with business peace.", tech: "Python, Go" },
-                { id: 3, role: "Strategist", company: "Freelance", year: "2016â€2018", desc: "Automation and clarity for SMEs.", tech: "Node, React" }
+                { id: 1, role: "Principal Architect", company: "Nordic Systems", year: "2021�Present", desc: "Leading infrastructure sustainability and scale for renewable energy data.", tech: "Rust, K8s" },
+                { id: 2, role: "Product Ops Lead", company: "Nexus", year: "2018�2021", desc: "Harmonizing engineering velocity with business peace.", tech: "Python, Go" },
+                { id: 3, role: "Strategist", company: "Freelance", year: "2016�2018", desc: "Automation and clarity for SMEs.", tech: "Node, React" }
             ],
             // Added more projects
             projects: [
@@ -723,15 +722,8 @@
                     title: "Don't Think Twice, It's Alright",
                     url: "https://soundcloud.com/mackmctiernan/dont-think-twice-its-alright-eoin-mc-tiernan"
                 }
-            ],
-            digital: [
-                {
-                    id: 1,
-                    label: "Template",
-                    title: "Personal Finance Tracker",
-                    desc: "An Excel template for keeping track of everything."
-                }
             ]
+
         };
 
         /* --- LOGIC --- */
@@ -971,6 +963,8 @@
 
             let attemptCount = 0;
             let isCatchable = false;
+            let lastHopAt = 0;
+            const hopCooldownMs = 450;
 
             function pickEscapePoint(pointerX, pointerY) {
                 const rect = button.getBoundingClientRect();
@@ -1027,8 +1021,12 @@
                 const dx = event.clientX - centerX;
                 const dy = event.clientY - centerY;
                 const distance = Math.sqrt(dx * dx + dy * dy);
+                const now = Date.now();
 
                 if (distance < 120 && !isCatchable) {
+                    if (now - lastHopAt < hopCooldownMs) {
+                        return;
+                    }
                     attemptCount += 1;
                     if (attemptCount >= catchThreshold) {
                         isCatchable = true;
@@ -1037,6 +1035,7 @@
                         return;
                     }
                     hop(event.clientX, event.clientY);
+                    lastHopAt = now;
                 }
             });
 
@@ -1192,13 +1191,11 @@
                                 <div class="orbital-center">
                                     <img src="icon-transparent.png" alt="Mc Tiernan" class="w-16 h-16 sm:w-20 sm:h-20 object-contain opacity-90" />
                                 </div>
-
                                 ${[
-                                    { id: 'projects', label: 'Woodwork', angle: '-20deg', radius: '250px', radiusSm: '330px', delay: '0ms' },
-                                    { id: 'restorations', label: 'Restorations', angle: '52deg', radius: '250px', radiusSm: '330px', delay: '120ms' },
-                                    { id: 'music', label: 'Music', angle: '124deg', radius: '250px', radiusSm: '330px', delay: '240ms' },
-                                    { id: 'digital', label: 'Digital', angle: '196deg', radius: '250px', radiusSm: '330px', delay: '360ms' },
-                                    { id: 'photography', label: 'Photography', angle: '268deg', radius: '250px', radiusSm: '330px', delay: '480ms' }
+                                    { id: 'projects', label: 'Woodwork', angle: '0deg', radius: '250px', radiusSm: '330px', delay: '0ms' },
+                                    { id: 'restorations', label: 'Restorations', angle: '90deg', radius: '250px', radiusSm: '330px', delay: '120ms' },
+                                    { id: 'music', label: 'Music', angle: '180deg', radius: '250px', radiusSm: '330px', delay: '240ms' },
+                                    { id: 'photography', label: 'Photography', angle: '270deg', radius: '250px', radiusSm: '330px', delay: '360ms' }
                                 ].map(item => `
                                     <button onclick="renderContent('${item.id}')" class="orbital-option hover-trigger" style="--angle: ${item.angle}; --radius: ${item.radius}; --radius-sm: ${item.radiusSm}; --delay: ${item.delay};">
                                         <span class="orbital-glow"></span>
@@ -1333,39 +1330,6 @@
                                 </div>
                             `).join('')}
                         </div>
-                    </div>
-                `;
-            }
-
-            // --- DIGITAL ---
-            else if (view === 'digital') {
-                html = `
-                    <div class="animate-fade-in max-w-4xl mx-auto pt-8 md:pt-12">
-                        <header class="mb-12 border-b border-forest-moss/10 pb-6">
-                            <h2 class="text-4xl md:text-5xl font-serif mb-3 text-forest-mist">Digital</h2>
-                            <p class="text-forest-stone text-lg font-light">Interfaces, tools, and experiments.</p>
-                        </header>
-                        ${DATA.digital.length > 0 ? `
-                            <div class="space-y-4">
-                                ${DATA.digital.map((item) => `
-                                    <div class="glass-forest p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                                        <div>
-                                            <p class="text-sm uppercase tracking-[0.2em] text-forest-moss font-mono">${item.label || 'Project'}</p>
-                                            <h3 class="text-2xl font-serif text-forest-mist mt-2">${item.title}</h3>
-                                            ${item.desc ? `<p class="text-forest-stone text-sm mt-2">${item.desc}</p>` : ''}
-                                            ${item.stack ? `<p class="text-xs text-forest-stone mt-3">Stack: ${item.stack}</p>` : ''}
-                                        </div>
-                                        ${item.url ? `
-                                            <a href="${item.url}" class="text-xs font-mono uppercase tracking-widest text-forest-moss hover:text-forest-mist transition-colors" target="_blank" rel="noreferrer">Open</a>
-                                        ` : ''}
-                                    </div>
-                                `).join('')}
-                            </div>
-                        ` : `
-                            <div class="glass-forest p-8 text-forest-stone text-sm">
-                                Add digital projects to the DATA.digital list. Digital projects coming soon!
-                            </div>
-                        `}
                     </div>
                 `;
             }
@@ -1532,3 +1496,4 @@
     </script>
 </body>
 </html>
+
