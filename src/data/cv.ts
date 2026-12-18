@@ -1,7 +1,8 @@
 // Source: "Eoin McTiernan CV - 2025-10-12.docx". Phone number and postal address are deliberately left out.
+// The Revive role and the Enterprise Ireland end date come from LinkedIn (December 2026).
 
 export const profile =
-  'Strategic market-development and digital-growth professional, fluent in English and French, with experience advising technology companies on European expansion and managing agency partnerships. Currently leading Enterprise Ireland’s strategy for Irish tech exports to France, partnering with C-suite leaders, corporates and a Paris-based communications agency to co-create market-entry, digital-adoption and brand-growth initiatives.';
+  'Strategic market-development and digital-growth professional, fluent in English and French, with experience advising technology companies on European expansion and managing agency partnerships. Now at The Revive Group, leading Revive Live’s software and product development and the company’s expansion into France and Switzerland, after leading Enterprise Ireland’s strategy for Irish tech exports to France, where I partnered with C-suite leaders, corporates and a Paris-based communications agency to co-create market-entry, digital-adoption and brand-growth initiatives.';
 
 export type Role = {
   title: string;
@@ -13,17 +14,28 @@ export type Role = {
 
 export const experience: Role[] = [
   {
+    title: 'Business Development',
+    org: 'The Revive Group',
+    place: 'County Tipperary, Ireland',
+    dates: 'April 2026 – Present',
+    points: [
+      'Lead Revive Live’s software and product development team, integrating new technology into business processes to improve performance and scalability.',
+      'Coordinate the company’s expansion into the French and Swiss markets, promoting the efficiency and sustainability of its products.',
+      'Help shape Revive’s carbon-neutral strategy, aligning technological advances with practical sustainable solutions.',
+    ],
+  },
+  {
     title: 'Market Executive',
     org: 'Enterprise Ireland France',
     place: 'Paris, France',
-    dates: 'August 2024 – Present',
+    dates: 'August 2024 – April 2026',
     points: [
-      'Manage a portfolio of Irish technology firms across RetailTech, EdTech, TalentTech, DeepTech and Sustainability Solutions, supporting market entry and commercial expansion.',
-      'Advise founders and senior executives on strategy, business development and French market positioning.',
-      'Co-develop Enterprise Ireland France’s social-media and PR strategy with a local agency; manage briefs, campaign alignment and KPI tracking.',
-      'Lead engagement with French corporates, investors and institutions to establish strategic partnerships, contributing to national export growth of €10.63bn (8%) to the Eurozone in 2024.',
+      'Managed a portfolio of 40 high-growth Irish technology firms across RetailTech, EdTech, TalentTech, DeepTech and Sustainability Solutions, supporting market entry and commercial expansion.',
+      'Advised founders and senior executives on strategy, business development and French market positioning.',
+      'Co-developed Enterprise Ireland France’s social-media and PR strategy with a local agency; managed briefs, campaign alignment and KPI tracking.',
+      'Led engagement with French corporates, investors and institutions to establish strategic partnerships, contributing to national export growth of €10.63bn (8%) to the Eurozone in 2024.',
       'Led Enterprise Ireland’s participation in flagship trade and technology events, including Tech for Retail Paris, the first European edition of NRF Retail’s Big Show, and several government trade missions.',
-      'Develop internal dashboards, custom AI agents and Power Automate workflows to streamline day-to-day work and performance analysis at scale.',
+      'Developed internal dashboards, custom AI agents and Power Automate workflows to streamline day-to-day work and performance analysis at scale.',
     ],
   },
   {

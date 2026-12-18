@@ -4,16 +4,15 @@ import { site } from '../data/site';
 import { profile, experience, education, skills, tools, languages, community } from '../data/cv';
 ---
 
-<Base title="CV" description={`${site.person}: market development, Enterprise Ireland France.`}>
+<Base title="CV" description={`${site.person}: business development, The Revive Group.`}>
   <div class="wrap">
     <header class="page-head cv-head">
       <div>
         <p class="label label--red">Curriculum vitae</p>
         <h1>{site.person}</h1>
-        <p>Market Executive, Enterprise Ireland France · Paris</p>
+        <p>Business Development, The Revive Group · Ireland</p>
       </div>
       <div class="cv-head__actions no-print">
-        <button class="btn" type="button" id="print-cv">Print / save PDF</button>
         <a class="btn btn--red" href={site.linkedin} rel="noopener">LinkedIn</a>
       </div>
     </header>
@@ -210,7 +209,3 @@ import { profile, experience, education, skills, tools, languages, community } f
     }
   }
 </style>
-
-<script>
-  document.getElementById('print-cv')?.addEventListener('click', () => window.print());
-</script>
