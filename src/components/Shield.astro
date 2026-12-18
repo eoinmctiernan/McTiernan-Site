@@ -1,0 +1,183 @@
+---
+// The home menu: a shield "quarterly of six", one field per section.
+import Charge from './Charge.astro';
+import { sections } from '../data/site';
+
+const order = ['projects', 'woodwork', 'restorations', 'photography', 'music', 'cv'];
+const short: Record<string, string> = { cv: 'CV' };
+
+// Field rectangles (clipped to the shield outline) and where each charge sits.
+const layout = [
+  { x: 10, y: 10, w: 140, h: 115, cx: 80, cy: 58 },
+  { x: 150, y: 10, w: 140, h: 115, cx: 220, cy: 58 },
+  { x: 10, y: 125, w: 140, h: 115, cx: 80, cy: 173 },
+  { x: 150, y: 125, w: 140, h: 115, cx: 220, cy: 173 },
+  { x: 10, y: 240, w: 140, h: 115, cx: 102, cy: 275 },
+  { x: 150, y: 240, w: 140, h: 115, cx: 198, cy: 275 },
+];
+
+const fields = order.map((id, i) => {
+  const s = sections.find((x) => x.id === id)!;
+  const row = Math.floor(i / 2);
+  const col = i % 2;
+  return { ...s, ...layout[i], short: short[id] ?? s.label, red: (row + col) % 2 === 0 };
+});
+
+const outline = 'M10 10H290V200C290 290 220 335 150 353C80 335 10 290 10 200Z';
+---
+
+<div class="shield" data-tilt="7">
+  <svg viewBox="0 0 300 363" role="group" aria-label="Sections of the site">
+    <defs>
+      <clipPath id="shield-clip"><path d={outline}></path></clipPath>
+    </defs>
+    <path class="shield__shadow" d={outline} transform="translate(0 6)"></path>
+    <g clip-path="url(#shield-clip)">
+      {
+        fields.map((f) => (
+          <a href={f.href} class:list={['field', { 'field--red': f.red }]} data-label={f.label} data-motto={f.motto} aria-label={f.label}>
+            <rect x={f.x} y={f.y} width={f.w} height={f.h} />
+            <g class="field__charge" style={`transform-origin:${f.cx}px ${f.cy}px`}>
+              <g transform={`translate(${f.cx - 30} ${f.cy - 30}) scale(1.25)`}>
+                <Charge name={f.id} />
+              </g>
+            </g>
+            <text x={f.cx} y={f.cy + 44} text-anchor="middle">{f.short}</text>
+          </a>
+        ))
+      }
+      <path class="shield__lines" d="M150 10V353M10 125H290M10 240H290"></path>
+    </g>
+    <path class="shield__edge" d={outline}></path>
+  </svg>
+  <p class="scroll" aria-live="polite">
+    <span class="scroll__label" data-default="Choose a field">Choose a field</span>
+    <span class="scroll__motto" data-default="Six quarters, one house">Six quarters, one house</span>
+  </p>
+</div>
+
+<style>
+  .shield {
+    width: min(100%, 26rem);
+    margin-inline: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .shield__shadow {
+    fill: var(--ink);
+    opacity: 0.12;
+    filter: blur(6px);
+  }
+  .shield__edge {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3;
+    pointer-events: none;
+  }
+  .shield__lines {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    pointer-events: none;
+  }
+  .field {
+    color: var(--red);
+    text-decoration: none;
+    outline: none;
+  }
+  .field rect {
+    fill: var(--paper);
+    transition: fill 0.25s ease;
+  }
+  .field--red {
+    color: #fbf6ec;
+  }
+  .field--red rect {
+    fill: var(--red);
+  }
+  .field text {
+    fill: currentColor;
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .field__charge {
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .field:hover rect,
+  .field:focus-visible rect {
+    fill: var(--ink);
+  }
+  .field:hover,
+  .field:focus-visible {
+    color: var(--vellum);
+  }
+  .field:hover .field__charge,
+  .field:focus-visible .field__charge {
+    transform: scale(1.18) rotate(-8deg);
+  }
+  .scroll {
+    margin: 1.4rem auto 0;
+    width: fit-content;
+    min-width: 15rem;
+    padding: 0.55rem 1.6rem 0.65rem;
+    text-align: center;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    position: relative;
+    display: grid;
+    gap: 0.1rem;
+  }
+  .scroll::before,
+  .scroll::after {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    width: 1.1rem;
+    height: 100%;
+    background: var(--red);
+    border: 1.5px solid var(--ink);
+    z-index: -1;
+  }
+  .scroll::before {
+    left: -0.75rem;
+  }
+  .scroll::after {
+    right: -0.75rem;
+  }
+  .scroll__label {
+    font-family: var(--font-display);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 1rem;
+  }
+  .scroll__motto {
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.shield');
+  if (root) {
+    const label = root.querySelector<HTMLElement>('.scroll__label')!;
+    const motto = root.querySelector<HTMLElement>('.scroll__motto')!;
+    const set = (l?: string, m?: string) => {
+      label.textContent = l ?? label.dataset.default!;
+      motto.textContent = m ?? motto.dataset.default!;
+    };
+    root.querySelectorAll<SVGAElement>('.field').forEach((f) => {
+      const on = () => set(f.dataset.label, f.dataset.motto);
+      f.addEventListener('mouseenter', on);
+      f.addEventListener('focus', on);
+      f.addEventListener('mouseleave', () => set());
+      f.addEventListener('blur', () => set());
+    });
+  }
+</script>

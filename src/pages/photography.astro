@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Gallery from '../components/Gallery.astro';
+import { mediaSet } from '../lib/media';
+
+const [bw, colour] = await Promise.all([mediaSet('photography/bw'), mediaSet('photography/colour')]);
+---
+
+<Base title="Photography" description="Film photographs from an Olympus OM10.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="label label--red">Thirty-six frames at a time</p>
+      <h1>Photography</h1>
+      <p>Film scenes from the Olympus OM10.</p>
+      <nav class="rolls no-print" aria-label="Film sets">
+        <a class="btn" href="#bw">Black and white · {bw.length}</a>
+        <a class="btn" href="#colour">Colour · {colour.length}</a>
+      </nav>
+    </header>
+
+    <section id="bw">
+      <h2 class="roll">Black and white</h2>
+      <Gallery items={bw} mono />
+    </section>
+    <section id="colour">
+      <h2 class="roll">Colour</h2>
+      <Gallery items={colour} />
+    </section>
+  </div>
+</Base>
+
+<style>
+  .rolls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+  section {
+    scroll-margin-top: 6rem;
+  }
+  .roll {
+    font-size: 0.95rem;
+    letter-spacing: 0.22em;
+    color: var(--red);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+    margin-block: 2.5rem 1.25rem;
+  }
+</style>

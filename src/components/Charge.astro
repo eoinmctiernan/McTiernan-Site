@@ -1,0 +1,76 @@
+---
+// Heraldic "charges": one small line drawing per section. Drawn on a 48 x 48 grid, centred on 24,24.
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+---
+
+<g class="charge" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  {
+    name === 'cv' && (
+      <>
+        <path d="M39 6C24 8 12 19 9 37c10-1 24-9 30-31z" />
+        <path d="M6 43 30 15" />
+        <path d="M19 28h8M23 23h8" />
+      </>
+    )
+  }
+  {
+    name === 'projects' && (
+      <>
+        <circle cx="24" cy="8" r="3.2" />
+        <path d="M22.6 11 12 42M25.4 11 36 42" />
+        <path d="M15.5 31c5.5 3 11.5 3 17 0" />
+        <path d="M24 2v2.8" />
+      </>
+    )
+  }
+  {
+    name === 'woodwork' && (
+      <g transform="rotate(38 24 24)">
+        <rect x="19" y="2" width="10" height="17" rx="3" />
+        <path d="M18.5 19h11v4h-11z" />
+        <path d="M20.5 23h7v15l-3.5 7-3.5-7z" />
+      </g>
+    )
+  }
+  {
+    name === 'restorations' && (
+      <g transform="rotate(-32 24 24)">
+        <path d="M11 7h22c3 0 5 2 5 5v3H16c-3 0-5-2-5-5z" />
+        <path d="M11 7c-3 1-5 3-6 6" />
+        <path d="M21.5 15h5v28a2.5 2.5 0 0 1-5 0z" />
+      </g>
+    )
+  }
+  {
+    name === 'music' && (
+      <g transform="rotate(32 24 24)">
+        <path d="M24 17c-5 0-7.5 3-7.500 6 0 2 .8 3 .8 4.500 0 1.500-3.300 3-3.300 8 0 6 4.500 9.500 10 9.500s10-3.500 10-9.500c0-5-3.300-6.500-3.300-8 0-1.500.8-2.500.8-4.500 0-3-2.500-6-7.500-6z" />
+        <circle cx="24" cy="31" r="3" />
+        <path d="M22 17V5h4v12M20.500 5h7M20 39h8" />
+      </g>
+    )
+  }
+  {
+    name === 'photography' && (
+      <>
+        <rect x="5" y="14" width="38" height="25" rx="3" />
+        <path d="M17 14l3-5h8l3 5" />
+        <circle cx="24" cy="26.500" r="7.500" />
+        <circle cx="24" cy="26.500" r="3" />
+        <path d="M36 19.500h2.500" />
+      </>
+    )
+  }
+  {
+    name === 'keep' && (
+      <>
+        <path d="M11 44V17H8V7h6v4h6V7h8v4h6V7h6v10h-3v27z" />
+        <path d="M20 44V33a4 4 0 0 1 8 0v11" />
+        <path d="M24 19v6" />
+      </>
+    )
+  }
+</g>

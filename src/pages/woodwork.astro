@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Gallery from '../components/Gallery.astro';
+import { mediaSet } from '../lib/media';
+
+const items = await mediaSet('woodwork');
+// Lead with the swinging bench, as the old site did.
+items.sort((a, b) => Number(/swinging/i.test(b.title)) - Number(/swinging/i.test(a.title)));
+---
+
+<Base title="Woodwork" description="Furniture and garden pieces built by hand.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="label label--red">Measure twice, cut once</p>
+      <h1>Woodwork</h1>
+      <p>Furniture, garden pieces and whatever the offcuts suggest.</p>
+    </header>
+    <Gallery items={items} captions />
+  </div>
+</Base>

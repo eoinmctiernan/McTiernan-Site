@@ -1,0 +1,372 @@
+---
+import '../styles/global.css';
+import Charge from '../components/Charge.astro';
+import { site, sections } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Hide the public nav links (used by the Keep). */
+  bare?: boolean;
+}
+const { title, description = site.tagline, bare = false } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name}`;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/crest.png" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/logo-square.png" />
+    {bare && <meta name="robots" content="noindex" />}
+    <script is:inline>
+      // Set the theme before first paint.
+      (function () {
+        var saved = localStorage.getItem('house:dark');
+        var dark = saved === null ? matchMedia('(prefers-color-scheme: dark)').matches : saved === '1';
+        if (dark) document.documentElement.classList.add('dark');
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="embers" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+
+    <header class="site-nav">
+      <div class="wrap site-nav__row">
+        <a class="brand" href="/" aria-label={`${site.name} home`}>
+          <img src="/crest.png" alt="" width="44" height="44" />
+          <span>{site.name}</span>
+        </a>
+
+        {
+          !bare && (
+            <nav aria-label="Sections">
+              {sections.map((s) => (
+                <a href={s.href} aria-current={path === s.href ? 'page' : undefined}>
+                  {s.id === 'cv' ? 'CV' : s.label}
+                </a>
+              ))}
+            </nav>
+          )
+        }
+
+        <div class="levers">
+          <label class="lever" title="Dark mode">
+            <input id="switch-dark" type="checkbox" />
+            <span class="lever__track"><span class="lever__knob"></span></span>
+            <span class="lever__name">Dark</span>
+          </label>
+          <label class="lever" title="Drifting embers">
+            <input id="switch-embers" type="checkbox" />
+            <span class="lever__track"><span class="lever__knob"></span></span>
+            <span class="lever__name">Embers</span>
+          </label>
+          <label class="lever" title="Cursor ring, tilting cards and other nonsense">
+            <input id="switch-mischief" type="checkbox" />
+            <span class="lever__track"><span class="lever__knob"></span></span>
+            <span class="lever__name">Mischief</span>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <main><slot /></main>
+
+    <footer class="site-foot">
+      <div class="wrap site-foot__row">
+        <span class="label">© {new Date().getFullYear()} {site.person}</span>
+        <div class="site-foot__links">
+          <span id="contact-dock"><slot name="contact" /></span>
+          <a class="label" href={site.linkedin} rel="noopener">LinkedIn</a>
+          <a class="label" href={site.soundcloud} rel="noopener">SoundCloud</a>
+          <a class="label" href="/McTiernan Logo Pack.zip" download>Media kit</a>
+          <a class="keep-link" href="/keep" title="The Keep (private)">
+            <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><Charge name="keep" /></svg>
+            <span class="label">The Keep</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" aria-label="Image viewer">
+      <img src="" alt="" />
+      <div class="lightbox__bar">
+        <button type="button" data-step="-1" aria-label="Previous image">← Prev</button>
+        <span data-cap></span>
+        <span>
+          <button type="button" data-step="1" aria-label="Next image">Next →</button>
+          <button type="button" data-close>Close</button>
+        </span>
+      </div>
+    </dialog>
+
+    <script>
+      import '../scripts/play.ts';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  main {
+    flex: 1;
+    position: relative;
+    z-index: 2; /* above the footer, so the Keep's gate covers it */
+  }
+
+  /* ----- nav ----- */
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--vellum) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-nav__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    flex-wrap: wrap;
+    padding-block: 0.6rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .brand img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    transition: rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .brand:hover img {
+    rotate: -8deg;
+  }
+  .site-nav nav {
+    display: flex;
+    gap: 0.4rem 1.5rem;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .site-nav nav a {
+    text-decoration: none;
+    padding-block: 0.35rem;
+    color: var(--ink-soft);
+    background: linear-gradient(var(--red), var(--red)) no-repeat 50% 100% / 0 1.5px;
+    transition: background-size 0.25s ease, color 0.2s ease;
+  }
+  .site-nav nav a:hover,
+  .site-nav nav a[aria-current='page'] {
+    color: var(--ink);
+    background-size: 100% 1.5px;
+  }
+  @media (max-width: 60rem) {
+    .site-nav nav {
+      order: 3;
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  /* ----- lever switches ----- */
+  .levers {
+    display: flex;
+    gap: 0.9rem;
+  }
+  .lever {
+    display: grid;
+    justify-items: center;
+    gap: 0.2rem;
+    cursor: pointer;
+  }
+  .lever input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .lever__track {
+    width: 34px;
+    height: 17px;
+    border-radius: 999px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    position: relative;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+  .lever__knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--steel);
+    transition: translate 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+  }
+  .lever input:checked + .lever__track .lever__knob {
+    translate: 17px 0;
+    background: var(--red);
+  }
+  .lever input:focus-visible + .lever__track {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+  }
+  .lever__name {
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* ----- footer ----- */
+  .site-foot {
+    position: relative;
+    z-index: 1;
+    margin-top: clamp(3rem, 8vw, 6rem);
+    border-top: 1px solid var(--line);
+    padding-block: 1.25rem;
+  }
+  .site-foot__row,
+  .site-foot__links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem 1.5rem;
+    flex-wrap: wrap;
+  }
+  .site-foot a {
+    text-decoration: none;
+  }
+  .keep-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--ink-soft);
+  }
+  .keep-link:hover .label {
+    color: var(--red);
+  }
+  #contact-dock:empty {
+    display: none;
+  }
+
+  /* ----- embers ----- */
+  #embers {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  #embers span {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--red);
+    opacity: 0;
+    animation: ember linear infinite;
+  }
+  .dark #embers span {
+    background: #ff8a5c;
+    box-shadow: 0 0 10px 1px rgba(255, 138, 92, 0.7);
+  }
+  @keyframes ember {
+    0% {
+      transform: translate3d(0, 30px, 0);
+      opacity: 0;
+    }
+    15% {
+      opacity: 0.45;
+    }
+    60% {
+      opacity: 0.3;
+    }
+    100% {
+      transform: translate3d(40px, -140px, 0);
+      opacity: 0;
+    }
+  }
+
+  /* ----- cursor ----- */
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    pointer-events: none;
+    border-radius: 50%;
+    translate: -100px -100px;
+  }
+  .has-cursor .cursor-dot,
+  .has-cursor .cursor-ring {
+    display: block;
+  }
+  .has-cursor,
+  .has-cursor a,
+  .has-cursor button,
+  .has-cursor label {
+    cursor: none;
+  }
+  .cursor-dot {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    background: var(--red);
+  }
+  .cursor-ring {
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border: 1px solid var(--ink);
+    opacity: 0.55;
+    transition: scale 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+  }
+  .cursor-ring.is-hover {
+    scale: 1.6;
+    opacity: 0.9;
+    border-color: var(--red);
+  }
+
+  /* ----- runaway contact ----- */
+  #runaway.is-loose {
+    position: fixed;
+    z-index: 30;
+    background: var(--paper);
+    transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1), top 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #runaway.is-caught {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+    animation: caught 0.6s ease;
+  }
+  @keyframes caught {
+    40% {
+      scale: 1.12;
+    }
+  }
+</style>

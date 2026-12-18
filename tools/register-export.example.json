@@ -1,0 +1,21 @@
+{
+  "exportedAt": "2026-01-01T00:00:00Z",
+  "source": "https://claude.ai/artifact/<project-register-id>",
+  "projects": [
+    {
+      "project": "The Example",
+      "focus": "Active",
+      "stage": "Concept",
+      "category": "Build",
+      "nextAction": "First thing to do",
+      "vision": "One-line description",
+      "costLow": 100,
+      "costHigh": 250,
+      "timeToFirstVersion": "4 weekends",
+      "commercialPotential": "None",
+      "lastUpdated": "2026-01-01",
+      "conceptPack": { "label": "Concept – The Example", "url": "https://claude.ai/artifact/..." },
+      "folder": "The Example"
+    }
+  ]
+}

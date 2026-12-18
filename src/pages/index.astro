@@ -1,0 +1,177 @@
+---
+import Base from '../layouts/Base.astro';
+import Shield from '../components/Shield.astro';
+import { site } from '../data/site';
+import { mediaSet } from '../lib/media';
+
+const [wood, bw, colour] = await Promise.all([
+  mediaSet('woodwork'),
+  mediaSet('photography/bw'),
+  mediaSet('photography/colour'),
+]);
+const teasers = [
+  { href: '/woodwork', label: 'From the bench', item: wood[0] },
+  { href: '/photography#bw', label: 'Black and white', item: bw[0] },
+  { href: '/photography#colour', label: 'Colour', item: colour[0] },
+].filter((t) => t.item);
+---
+
+<Base>
+  <section class="wrap hero">
+    <div class="hero__words">
+      <p class="label label--red">The house of</p>
+      <h1>{site.name}</h1>
+      <p class="hero__tag">{site.tagline}</p>
+      <p>
+        I’m Eoin. I help Irish technology companies find their feet in France. Away from the desk I build
+        furniture, bring old things back to life, play fingerstyle guitar and shoot film on an Olympus OM10.
+        This is where it all gets written down.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--red" href="/cv">Read the CV</a>
+        <span class="hero__dock">
+          <a class="btn" id="runaway" href={site.contactHref} rel="noopener">Contact</a>
+        </span>
+      </div>
+    </div>
+    <Shield />
+  </section>
+
+  <section class="wrap latest" id="latest" hidden>
+    <header class="strip-head">
+      <h2>Lately in the works</h2>
+      <a class="label" href="/projects">All projects →</a>
+    </header>
+    <div class="project-grid" id="latest-grid"></div>
+  </section>
+
+  <section class="wrap">
+    <header class="strip-head">
+      <h2>Around the house</h2>
+    </header>
+    <div class="teasers">
+      {
+        teasers.map((t) => (
+          <a class="card teaser" href={t.href} data-tilt="4">
+            <img src={t.item.thumb} alt={t.item.title} width={t.item.width} height={t.item.height} loading="lazy" />
+            <span class="teaser__cap">
+              <span class="label label--red">{t.label}</span>
+              <span>{t.item.title}</span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5rem);
+    padding-block: clamp(2.5rem, 7vw, 5.5rem);
+  }
+  .hero h1 {
+    font-size: clamp(2.3rem, 5.6vw, 4.6rem);
+    letter-spacing: 0.08em;
+    margin-block: 0.3rem 1rem;
+  }
+  .hero__tag {
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    font-style: italic;
+    line-height: 1.35;
+    max-width: 26rem;
+  }
+  .hero__words > p:not(.label, .hero__tag) {
+    max-width: 32rem;
+    color: var(--ink-soft);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.8rem;
+    min-height: 2.6rem;
+  }
+  @media (max-width: 52rem) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .strip-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.8rem;
+    margin-block: clamp(2rem, 5vw, 3.5rem) 1.5rem;
+  }
+  .strip-head a {
+    text-decoration: none;
+  }
+  .teasers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.25rem;
+  }
+  .teaser {
+    display: block;
+    overflow: hidden;
+    text-decoration: none;
+  }
+  .teaser img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .teaser__cap {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.8rem 1rem 0.9rem;
+    font-family: var(--font-display);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    border-top: 1px solid var(--line);
+  }
+</style>
+
+<style is:global>
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1.25rem;
+  }
+  .project-card {
+    overflow: hidden;
+  }
+  .project-card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-bottom: 1px solid var(--line);
+  }
+  .project-card__body {
+    padding: 1rem 1.1rem 0.4rem;
+  }
+  .project-card__body h3 {
+    margin-block: 0.4rem 0.5rem;
+  }
+  .project-card__body p:last-child {
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+</style>
+
+<script>
+  import { renderPublished } from '../scripts/public-data';
+  const section = document.getElementById('latest')!;
+  const grid = document.getElementById('latest-grid')!;
+  renderPublished(grid, 3).then((n) => {
+    section.hidden = n === 0;
+  });
+</script>

@@ -1,0 +1,40 @@
+---
+import type { MediaItem } from '../lib/media';
+
+interface Props {
+  items: MediaItem[];
+  /** Show the title under each image. */
+  captions?: boolean;
+  mono?: boolean;
+}
+const { items, captions = false, mono = false } = Astro.props;
+---
+
+<div class:list={['gallery', { 'gallery--mono': mono }]} data-gallery>
+  {
+    items.map((item, i) => (
+      <button
+        type="button"
+        class="gallery__item"
+        data-tilt="4"
+        data-full={item.full}
+        data-title={item.title}
+        data-media-id={item.id}
+        aria-label={`Open ${item.title}`}
+      >
+        <img src={item.thumb} alt={item.title} width={item.width} height={item.height} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
+        {captions && (
+          <span class="gallery__cap">
+            <span>{item.title}</span>
+            <span class="label label--red">{String(i + 1).padStart(2, '0')}</span>
+          </span>
+        )}
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  import { applyHiddenMedia } from '../scripts/public-data';
+  applyHiddenMedia();
+</script>

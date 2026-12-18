@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import KeepApp from '../keep/KeepApp';
+---
+
+<Base title="The Keep" description="Private." bare>
+  <KeepApp client:only="react" />
+</Base>

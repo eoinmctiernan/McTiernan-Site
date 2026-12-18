@@ -1,0 +1,29 @@
+{
+  "name": "mctiernan-site",
+  "private": true,
+  "type": "module",
+  "version": "2.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && firebase-tools deploy --only hosting,firestore:rules"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.10",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/julius-sans-one": "^5.3.1",
+    "astro": "^7.5.2",
+    "firebase": "^13.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "firebase-tools": "^16.0.1",
+    "typescript": "^7.1.2"
+  }
+}

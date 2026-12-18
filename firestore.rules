@@ -1,0 +1,29 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The one account allowed into the Keep.
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email == 'eoinmctiernan@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // Project cards the owner has chosen to show on the public site.
+    match /published/{id} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // Public site settings, e.g. site/gallery { hidden: [...] }.
+    match /site/{id} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // Tasks and journal per project. Private.
+    match /notes/{id} {
+      allow read, write: if isOwner();
+    }
+  }
+}

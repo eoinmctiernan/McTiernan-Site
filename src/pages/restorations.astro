@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Gallery from '../components/Gallery.astro';
+import { mediaSet } from '../lib/media';
+
+const items = await mediaSet('restorations');
+---
+
+<Base title="Restorations" description="Focused repairs and patient rebuilds.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="label label--red">Old things, new life</p>
+      <h1>Restorations</h1>
+      <p>Focused repairs and patient rebuilds.</p>
+    </header>
+    {items.length > 0 ? <Gallery items={items} captions /> : <p>Nothing on the bench just now.</p>}
+  </div>
+</Base>

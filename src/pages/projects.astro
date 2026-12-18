@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import { achievements } from '../data/cv';
+---
+
+<Base title="Projects" description="Projects and achievements, built and brewing.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="label label--red">Schemes, built and brewing</p>
+      <h1>Projects</h1>
+      <p>Some of these are finished. Most are not. That is rather the point.</p>
+    </header>
+
+    <section>
+      <h2 class="sub">For the record</h2>
+      <ul class="figures">
+        {achievements.map((a) => (
+          <li class="card" data-tilt="4">
+            <strong>{a.figure}</strong>
+            <span>{a.text}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="sub">On the bench</h2>
+      <div class="project-grid" id="project-grid"></div>
+      <p class="empty" id="project-empty">
+        Nothing has been let out of the Keep yet. In the meantime, there is
+        <a href="/woodwork">woodwork</a>, <a href="/music">music</a> and <a href="/photography">photography</a>.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .sub {
+    font-size: 0.95rem;
+    letter-spacing: 0.22em;
+    color: var(--red);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+    margin-block: 2.5rem 1.25rem;
+  }
+  .figures {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.25rem;
+  }
+  .figures li {
+    padding: 1.2rem 1.3rem 1.3rem;
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+  }
+  .figures strong {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 2.4rem;
+    letter-spacing: 0.04em;
+    color: var(--red);
+    line-height: 1.1;
+  }
+  .figures span {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+  .empty {
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+</style>
+
+<script>
+  import { renderPublished } from '../scripts/public-data';
+  const grid = document.getElementById('project-grid')!;
+  const empty = document.getElementById('project-empty')!;
+  renderPublished(grid).then((n) => {
+    empty.hidden = n > 0;
+  });
+</script>
