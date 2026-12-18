@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import portrait from '../assets/people/eoin-cv.jpg';
 import { site } from '../data/site';
 import { profile, experience, education, skills, tools, languages, community } from '../data/cv';
 ---
@@ -7,7 +9,8 @@ import { profile, experience, education, skills, tools, languages, community } f
 <Base title="CV" description={`${site.person}: business development, The Revive Group.`}>
   <div class="wrap">
     <header class="page-head cv-head">
-      <div>
+      <Image class="cv-head__photo" src={portrait} alt={`Portrait of ${site.person}`} width={320} height={320} fit="cover" position="top" loading="eager" />
+      <div class="cv-head__words">
         <p class="label label--red">Curriculum vitae</p>
         <h1>{site.person}</h1>
         <p>Business Development, The Revive Group · Ireland</p>
@@ -100,9 +103,23 @@ import { profile, experience, education, skills, tools, languages, community } f
   .cv-head {
     display: flex;
     justify-content: space-between;
-    align-items: end;
-    gap: 1.5rem;
+    align-items: center;
+    gap: 1.5rem 2rem;
     flex-wrap: wrap;
+  }
+  .cv-head__photo {
+    width: clamp(6.5rem, 14vw, 9.5rem);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--red);
+    flex: none;
+  }
+  .cv-head__words {
+    flex: 1 1 18rem;
   }
   .cv-head h1 {
     margin-top: 0.4rem;

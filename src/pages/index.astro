@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import portrait from '../assets/people/eoin-home.jpg';
 import Shield from '../components/Shield.astro';
 import { site } from '../data/site';
 import { mediaSet } from '../lib/media';
@@ -19,9 +21,8 @@ const teasers = [
 <Base>
   <section class="wrap hero">
     <div class="hero__words">
-      <p class="label label--red">The house of</p>
+      <Image class="hero__photo" src={portrait} alt={`Portrait of ${site.person}`} width={360} height={360} fit="cover" position="top" loading="eager" />
       <h1>{site.name}</h1>
-      <p class="hero__tag">{site.tagline}</p>
       <p>
         I’m Eoin. I work in business development at The Revive Group, after two years helping Irish technology
         companies find their feet in France. Away from the desk I build
@@ -73,6 +74,18 @@ const teasers = [
     align-items: center;
     gap: clamp(2rem, 6vw, 5rem);
     padding-block: clamp(2.5rem, 7vw, 5.5rem);
+  }
+  .hero__photo {
+    width: clamp(7rem, 15vw, 10rem);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: top;
+    background: #fff;
+    border: 2px solid var(--ink);
+    box-shadow: 7px 7px 0 var(--red);
+    margin-bottom: 1.6rem;
+    rotate: -2deg;
   }
   .hero h1 {
     font-size: clamp(2.3rem, 5.6vw, 4.6rem);

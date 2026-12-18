@@ -88,7 +88,6 @@ export default function KeepApp() {
             )}
             {backend && backend.mode !== 'unconfigured' && auth.status === 'signed-out' && (
               <>
-                <p>Halt. Who goes there?</p>
                 <button className="btn btn--red" onClick={signIn} disabled={busy}>
                   {busy ? 'Checking papers…' : backend.mode === 'demo' ? 'Enter the demo' : 'Sign in with Google'}
                 </button>

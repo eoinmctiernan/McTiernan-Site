@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && firebase-tools deploy --only hosting,firestore:rules"
+    "deploy": "astro build && firebase deploy --only hosting,firestore:rules"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

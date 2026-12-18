@@ -1,7 +1,7 @@
 export const site = {
   name: 'McTiernan',
   person: 'Eoin McTiernan',
-  tagline: 'Market builder by day. Maker, picker and film shooter the rest of the time.',
+  tagline: 'Eoin McTiernan: CV, projects, woodwork, music and photography.',
   linkedin: 'https://www.linkedin.com/in/eoin-mc-tiernan',
   soundcloud: 'https://soundcloud.com/mackmctiernan',
   // Where the Contact button goes. Swap for a mailto: once a public address is chosen.
